@@ -2455,7 +2455,7 @@ dev.off()
 
 ### Tabla 1----
 tabla.beta$ID <- unique(datos.rt$ID)
-write.csv(x = tabla.beta, file = paste0("tabla.beta",proyecto,".csv"), row.names = FALSE)
+write.csv(x = tabla.beta, file = paste0("../02salidas/tabla.beta",proyecto,".csv"), row.names = FALSE)
 head(datos.rt)
 
 baselga.periodo <- baselga.periodo[order(baselga.periodo$esp),]
