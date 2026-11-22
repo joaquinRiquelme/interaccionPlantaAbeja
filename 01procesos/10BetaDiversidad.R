@@ -2281,9 +2281,10 @@ lines(x=tabla.beta.abeja$periodo.n, y=tabla.beta.abeja$ST, type=c("b"), ylim=c(0
       col=4, lty=4, pch=16)
 
 
-## 2.6 Proyecto 80 Resasco ----
+## 80 Resasco ----
 library(readxl)
-print("Inicio Kaiser080")
+proyecto <- "080_Resasco"
+print("Inicio Resasco080")
 RT.Resasco80 <- list.files(path="../00baseDatos/redestemproalesidactualizadomatricescuantitativass/M_080_ Resasco et al 2021 Ecology-Temporal",
                             pattern = ".xlsx", full.names = TRUE)
 
@@ -2326,11 +2327,15 @@ tabla.beta <- c()
 tabla.beta.abeja <- c()
 
 datos.rt <- Resasco80.f
-datos.rt$t <- as.numeric(datos.rt$t)
+datos.rt$ID <- "M_080"
+datos.rt$species_name_pol <-str_to_sentence(datos.rt$pol_code)
+datos.rt$species_name_plant <-str_to_sentence(datos.rt$plant_code)
+
+datos.rt <- subset(datos.rt, species_name_pol!="")
 baselga.periodo <- c()
 baselga.full <- c()
 
-### Ciclo para calculo beta ----
+### Ciclo para calculo de beta ----
 for(i in 1:nrow(combi)){
   combi.i <- combi[i,]
   id.1 <- combi.i[1]
@@ -2342,12 +2347,11 @@ for(i in 1:nrow(combi)){
   rt.i1 <- subset(datos.rt, t==id.1) 
   rt.i2 <- subset(datos.rt, t==id.2) 
   
-  m1g <- graph_from_data_frame(rt.i1[,c(1,2)])
-  m2g <- graph_from_data_frame(rt.i2[,c(1,2)])
+  m1g <- graph_from_data_frame(rt.i1[,c("species_name_plant","species_name_pol")])
+  m2g <- graph_from_data_frame(rt.i2[,c("species_name_plant","species_name_pol")])
   
-  
-  m1g.abeja <- graph_from_data_frame(rt.i1[,c(2,1)])
-  m2g.abeja <- graph_from_data_frame(rt.i2[,c(2,1)])
+  m1g.abeja <- graph_from_data_frame(rt.i1[,c("species_name_pol","species_name_plant")], directed = TRUE)
+  m2g.abeja <- graph_from_data_frame(rt.i2[,c("species_name_pol","species_name_plant")], directed = TRUE)
   
   # lista.beta.i <- betalink(m1g, m2g, bf = Wi)
   lista.beta.i <- betalink(m2g, m1g, bf = Wi)
@@ -2362,13 +2366,42 @@ for(i in 1:nrow(combi)){
   
   tabla.beta.abeja <- rbind(tabla.beta.abeja,tabla.beta.i.abeja)
   
-  
+  # pollinators <- V(m1g.abeja)[V(m1g.abeja)$type == TRUE]$name
   print(betalink(m1g, m2g, bf = Wi))
   
+  # Baselga por especie de polinizador para el periodo
+  pol_species1 <- unique(rt.i1[, "species_name_pol"])
+  V(m1g.abeja)$type <- ! (V(m1g.abeja)$name %in% pol_species1)
+  
+  pol_species2 <- unique(rt.i2[, "species_name_pol"])
+  V(m2g.abeja)$type <- ! (V(m2g.abeja)$name %in% pol_species2)
+  
+  pol1 <- V(m1g.abeja)[V(m1g.abeja)$type == TRUE]$name
+  pol2 <- V(m2g.abeja)[V(m2g.abeja)$type == TRUE]$name
+  # 
+  # pol1y2 <- sort(intersect(pol1, pol2))
+  pol1y2 <- sort(intersect(unique(pol_species1$species_name_pol),
+                           unique(pol_species2$species_name_pol)))
+  
+  for (pol.j in pol1y2) {
+    # pol.j <- "Alloscirtetica_sp1"
+    
+    # Especies de plantas en t1 y t2 para el polinizador j
+    plantas.1 <- names(neighbors(m1g.abeja, pol.j))
+    plantas.2 <- names(neighbors(m2g.abeja, pol.j))
+    
+    # Baselga para el periodo y polinizador j
+    baselga.j <- calcular_baselga_focal(plantas.1, plantas.2) 
+    baselga.j$t1 <- id.1
+    baselga.j$t2 <- id.2
+    baselga.j$esp <- pol.j
+    
+    baselga.periodo <- rbind(baselga.periodo, baselga.j)        
+  }
+  
+  # baselga.full <- rbind(baselga.full, baselga.periodo)
 }
 
-library(lattice)
-library(psych)
 
 tabla.beta$periodo <- paste(combi[,1],combi[,2], sep="-")
 tabla.beta$periodo.n <- as.numeric(rownames(tabla.beta))
@@ -2376,7 +2409,8 @@ tabla.beta$periodo.n <- as.numeric(rownames(tabla.beta))
 tabla.beta.abeja$periodo <- paste(combi[,1],combi[,2], sep="-")
 tabla.beta.abeja$periodo.n <- as.numeric(rownames(tabla.beta.abeja))
 
-
+### Figura 1 ----
+png(paste0("../03figuras/Betadiversidad/Betapart_",proyecto,".png"))
 par(mfrow=(c(2,2)))
 plot(S~periodo.n, tabla.beta, type=c("l"), ylim=c(0,1),
      ylab="Turnover S")
@@ -2394,8 +2428,8 @@ plot(ST~periodo.n, tabla.beta, type=c("l"), ylim=c(0,1),
 dev.off()
 
 
-
-png("TrayectoriaBetadiversidadResasco080.png", width = 1280, height = 720)
+### Figura 2 ----
+png(paste0("../03figuras/Betadiversidad/TrayectoriaBetadiversidad",proyecto,".png"), width = 1280, height = 720)
 plot(WN~periodo.n, tabla.beta, type=c("b"), ylim=c(0,1),
      ylab="Beta diversidad", col=1, las=1, pch=16,xaxt = "n" , 
      xlab="Periodo", 
@@ -2418,27 +2452,52 @@ lines(x=tabla.beta$periodo.n, y=tabla.beta$ST, type=c("b"), ylim=c(0,1),
 legend(col=c(1,2,3,4), legend=c("WN","S","OS","ST"), "topright", lty=c(1,2,3,4), pch=16, seg.len = 5)
 dev.off()
 
-write.csv(x = tabla.beta, file = "tabla.beta80.csv", row.names = FALSE)
+
+### Tabla 1----
+tabla.beta$ID <- unique(datos.rt$ID)
+write.csv(x = tabla.beta, file = paste0("tabla.beta",proyecto,".csv"), row.names = FALSE)
+head(datos.rt)
+
+baselga.periodo <- baselga.periodo[order(baselga.periodo$esp),]
+baselga.periodo$periodo <- paste(baselga.periodo$t1, baselga.periodo$t2, sep="-")
+
+### Figura 3 ----
+png(paste0("../03figuras/Betadiversidad/BSIM.Abejas.",proyecto,".png"))
+xyplot(BSIM~factor(periodo)|esp, 
+       layout=c(1,4), 
+       type=c("b"), data=baselga.periodo, 
+       xlab="Periodo",
+       as.table=TRUE)
+dev.off()
+head(baselga.periodo)
+
+histogram(~BSIM|esp, 
+          type="count",
+          data=baselga.periodo, layout=c(1,1), as.table=TRUE)
+
+histogram(~BSIM|periodo, 
+          type="count",
+          data=baselga.periodo, layout=c(1,4), as.table=TRUE)
 
 
-plot(WN~periodo.n, tabla.beta.abeja, type=c("b"), ylim=c(0,1),
-     ylab="Beta diversidad", col=1, las=1, pch=16,xaxt = "n" , 
-     xlab="Periodo", 
-     xlim=c(0.8,max(tabla.beta.abeja$periodo.n+0.2)
-            
-     ))
+head(baselga.periodo)
 
-axis(1, at = c(1:max(tabla.beta$periodo.n)), labels = unique(tabla.beta.abeja$periodo))
+ml.abejas <- read.csv("../02salidas/ml.abejas.csv")
+head(ml.abejas)
+
+ml.abejas$polinizador <- gsub(pattern = " ", replacement = "_", 
+                              x =ml.abejas$sp.armonizado)
 
 
-lines(x=tabla.beta.abeja$periodo.n, y=tabla.beta.abeja$S, type=c("b"), ylim=c(0,1),
-      col=2, lty=2, pch=16)
+baselga.familia <- merge(baselga.periodo, ml.abejas[,c("polinizador","familia")], 
+                         by.y="polinizador", 
+                         by.x="esp")
+baselga.familia <- baselga.familia[order(baselga.familia$periodo),]
+baselga.familia <- unique(baselga.familia)
 
-lines(x=tabla.beta.abeja$periodo.n, y=tabla.beta.abeja$OS, type=c("b"), ylim=c(0,1),
-      col=3, lty=3, pch=16)
-
-lines(x=tabla.beta.abeja$periodo.n, y=tabla.beta.abeja$ST, type=c("b"), ylim=c(0,1),
-      col=4, lty=4, pch=16)
+### Tabla 2 ----
+write.csv(file = paste0("../02salidas/baselga.",proyecto,"especie.csv"),
+          x = baselga.familia, row.names = FALSE)
 
 
 
