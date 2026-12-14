@@ -194,6 +194,8 @@ datos.rt$species_name_pol <-str_to_sentence(chacof.f$species_name_pol)
 datos.rt$species_name_plant <-str_to_sentence(chacof.f$species_name_plant)
 
 datos.rt <- subset(datos.rt, species_name_pol!="")
+ipa.chacof <- datos.rt
+
 baselga.periodo <- c()
 baselga.full <- c()
 
@@ -501,6 +503,8 @@ datos.rt$plant_code <-sub(" *$", "", datos.rt$plant_code)
 datos.rt$plant_code <-sub(" *$", "", datos.rt$plant_code)
 datos.rt$plant_code <- gsub(pattern = " ", replacement = "_", x = datos.rt$plant_code)
 
+datos.rt$species_name_pol <- datos.rt$pol_code
+ipa.kaiser <- datos.rt
 # datos.rt <- subset(datos.rt, species_name_pol!="")
 
 baselga.periodo <- c()
@@ -798,6 +802,7 @@ tabla.beta.abeja <- c()
 
 datos.rt <- Kaiser60.f
 datos.rt$t <- as.numeric(datos.rt$t)
+ipa.kaiserb <- datos.rt
 baselga.periodo <- c()
 baselga.full <- c()
 
@@ -991,6 +996,8 @@ datos.rt$species_name_pol <-str_to_sentence(datos.rt$pol_code)
 datos.rt$species_name_plant <-str_to_sentence(datos.rt$plant_code)
 
 datos.rt <- subset(datos.rt, species_name_pol!="")
+
+ipa.611 <- datos.rt
 baselga.periodo <- c()
 baselga.full <- c()
 
@@ -1183,7 +1190,7 @@ datos.rt$species_name_pol <-str_to_sentence(datos.rt$pol_code)
 datos.rt$species_name_plant <-str_to_sentence(datos.rt$plant_code)
 
 datos.rt <- subset(datos.rt, species_name_pol!="")
-
+ipa.612 <- datos.rt
 baselga.periodo <- c()
 baselga.full <- c()
 
@@ -1375,7 +1382,7 @@ datos.rt$species_name_pol <-str_to_sentence(datos.rt$pol_code)
 datos.rt$species_name_plant <-str_to_sentence(datos.rt$plant_code)
 
 datos.rt <- subset(datos.rt, species_name_pol!="")
-
+ipa.613 <- datos.rt
 baselga.periodo <- c()
 baselga.full <- c()
 
@@ -1568,7 +1575,7 @@ datos.rt$species_name_pol <-str_to_sentence(datos.rt$pol_code)
 datos.rt$species_name_plant <-str_to_sentence(datos.rt$plant_code)
 
 datos.rt <- subset(datos.rt, species_name_pol!="")
-
+ipa.614 <- datos.rt
 baselga.periodo <- c()
 baselga.full <- c()
 
@@ -1760,7 +1767,7 @@ datos.rt$species_name_pol <-str_to_sentence(datos.rt$pol_code)
 datos.rt$species_name_plant <-str_to_sentence(datos.rt$plant_code)
 
 datos.rt <- subset(datos.rt, species_name_pol!="")
-
+ipa.615 <- datos.rt
 baselga.periodo <- c()
 baselga.full <- c()
 
@@ -1952,7 +1959,7 @@ datos.rt$species_name_pol <-str_to_sentence(datos.rt$pol_code)
 datos.rt$species_name_plant <-str_to_sentence(datos.rt$plant_code)
 
 datos.rt <- subset(datos.rt, species_name_pol!="")
-
+ipa.616 <- datos.rt
 baselga.periodo <- c()
 baselga.full <- c()
 
@@ -2332,6 +2339,8 @@ datos.rt$species_name_pol <-str_to_sentence(datos.rt$pol_code)
 datos.rt$species_name_plant <-str_to_sentence(datos.rt$plant_code)
 
 datos.rt <- subset(datos.rt, species_name_pol!="")
+
+ipa.resasco <- datos.rt
 baselga.periodo <- c()
 baselga.full <- c()
 
@@ -2498,6 +2507,141 @@ baselga.familia <- unique(baselga.familia)
 ### Tabla 2 ----
 write.csv(file = paste0("../02salidas/baselga.",proyecto,"especie.csv"),
           x = baselga.familia, row.names = FALSE)
+
+
+# Calculo de grado de matrices ----
+#Unir tablas de matrices
+
+ipa.chacof$ID <- "M_079"
+ipa.chacof$t <- ipa.chacof$year
+
+ipa.kaiser$ID <- "M_060.1"
+ipa.kaiser$species_name_plant <- ipa.kaiser$plant_code
+
+ipa.kaiserb$ID <- "M_060.2"
+ipa.kaiserb$species_name_plant <- ipa.kaiserb$plant_code
+ipa.kaiserb$species_name_pol <- ipa.kaiserb$pol_code
+
+ipa.611$ID <- "M_061.1"
+ipa.612$ID <- "M_061.2"
+ipa.613$ID <- "M_061.3"
+ipa.614$ID <- "M_061.4"
+ipa.615$ID <- "M_061.5"
+ipa.616$ID <- "M_061.6"
+ipa.616$ID <- "M_080"
+
+ml.arm <- rbind(ipa.chacof[,c("ID","species_name_pol","species_name_plant","t","value")], 
+                ipa.kaiser[,c("ID","species_name_pol","species_name_plant","t","value")], 
+                ipa.kaiserb[,c("ID","species_name_pol","species_name_plant","t","value")], 
+                ipa.611[,c("ID","species_name_pol","species_name_plant","t","value")], 
+                ipa.612[,c("ID","species_name_pol","species_name_plant","t","value")], 
+                ipa.613[,c("ID","species_name_pol","species_name_plant","t","value")], 
+                ipa.614[,c("ID","species_name_pol","species_name_plant","t","value")], 
+                ipa.615[,c("ID","species_name_pol","species_name_plant","t","value")], 
+                ipa.616[,c("ID","species_name_pol","species_name_plant","t","value")],
+                ipa.resasco[,c("ID","species_name_pol","species_name_plant","t","value")])
+
+# ml.arm <- read.csv("../02salidas/ml.abejas.csv")
+head(ml.arm)
+
+ml.arm$planta <- ml.arm$species_name_plant
+ml.arm$interaccion <- ml.arm$value
+
+ml.arm2 <- ml.arm |> group_by(ID, t, species_name_pol, species_name_plant) |> 
+  mutate(interaccion=as.numeric(sum(value, na.rm = TRUE)>0))
+
+# ml <- base_datos$matriz_comp_larga
+head(ml.arm2)
+ml <- unique(subset(ml.arm2, interaccion > 0))
+# ml <- subset(ml, !is.na(Familia.planta))
+# especie <- base_datos$especies
+# vegan::diversity(x = table(), index = "shannon")
+# Grado familias y especies de plantas
+# table(ml$Familia.GBIF, ml$planta)
+
+# diversity(x = , groups = ml$ID)
+# 
+ml$ID <- as.factor(ml$ID)
+ml$t <- as.factor(ml$t)
+ml$species_name_pol <- as.factor(ml$species_name_pol)
+library(dplyr)
+
+G.t <- ml |> dplyr::group_by(ID, t, species_name_pol)|> 
+  dplyr::summarise(Grado=sum(interaccion))
+
+
+#             GFE=diversity(x=table(Familia.planta), index = "shannon")
+#   ) |>
+#   unique()
+# # select(c(-planta,-interaccion)) |> 
+# head(GFE)
+# hist(GFE$GFE)
+
+n.plantas.ID <- ml |> dplyr::group_by(ID, t)|> dplyr::summarise(
+  n.plantas.ID=length(unique(species_name_plant))
+)
+
+# n.familias.ID <- ml |> group_by(ID)|> summarise(
+#   n.familias.ID=length(unique(Familia.planta))
+# )
+
+grado.maximo.ID <- G.t |> dplyr::group_by(ID, t)|> dplyr::summarise(
+  grado.maximo.ID=max(unique(Grado))
+)
+
+
+G.f <- merge(G.t, n.plantas.ID, by = c("ID","t"))
+# G.f <- merge(G.f, n.familias.ID, by = "ID")
+G.f <- merge(G.f, grado.maximo.ID, by = c("ID","t"))
+
+G.f$Grado.relativo <- G.f$Grado/G.f$grado.maximo.ID
+G.f$Grado.relativo.recurso <- G.f$Grado/G.f$n.plantas.ID
+# G.f$Grado.relativo.familias <- GFE$Grado.familia/GFE$n.familias.ID
+
+hist(G.f$Grado, main="Histograma de Grado, todas las matrices")
+# histogram(~Grado|familia, main="Histograma de Grado por familia, todas las matrices", GFE)
+# boxplot(Grado~familia, main="Boxplot de Grado por familia, todas las matrices",GFE); summary(GFE$Grado)
+
+# boxplot(Grado.familia~familia, main="Boxplot de numeros de familias de plantas, todas las matrices", GFE); summary(GFE$n.familia)
+# hist(GFE$Grado.familia, main="Histograma de numeros de familias de plantas, todas las matrices"); abline(h=summary(GFE$Grado.familia))
+# histogram(~n.familia|familia, main="Histograma de numeros de familias de plantas por familias de abejas,\n  todas las matrices", GFE)
+
+boxplot(G.f$Grado.relativo, main="Boxplot de Grado relativo, todas las matrices"); summary(G.f$Grado.relativo)
+# boxplot(G.f~familia, main="Boxplot de Grado relativo, todas las matrices", GFE); summary(GFE$Grado.relativo)
+hist(G.f$Grado.relativo, main="Histograma de Indice de de utilizacion, todas las matrices")
+# histogram(~Grado.relativo|familia, main="Histograma de Indice de de utilizacion \n por familia, todas las matrices", GFE)
+
+boxplot(G.f$Grado.relativo.recurso, main="Boxplot de Grado relativo recurso, todas las matrices"); summary(G.f$Grado.relativo.recurso)
+# boxplot(Grado.relativo~familia, main="Boxplot de Grado relativo, todas las matrices", GFE); summary(GFE$Grado.relativo)
+hist(G.f$Grado.relativo, main="Histograma de Indice de de utilizacion, todas las matrices")
+# histogram(~Grado.relativo|familia, main="Histograma de Indice de de utilizacion \n por familia, todas las matrices", G.f)
+
+# boxplot(Grado.relativo.familias~familia, main="Boxplot de Grado relativo de familias visitadas, \ntodas las matrices", GFE); summary(GFE$Grado.relativo.familias)*100
+# abline(h=summary(GFE$Grado.relativo.familias)[3], col="red", lwd=2)
+# hist(GFE$Grado.relativo.familias, main="Histograma de Indice de de utilizacion, todas las matrices")
+# histogram(~Grado.relativo.familias|familia, main="Histograma de Grado relativo de familias visitadas \n por familia, todas las matrices", GFE)
+
+# GFE <- subset(GFE, GFE>0)
+hist(G.f$Grado)
+# boxplot(GFE~familia, GFE)
+# histogram(~GFE|familia, GFE)
+
+library(psych)
+pairs.panels(G.f[,c("Grado", #"Grado.familia",
+                    "Grado.relativo","Grado.relativo.recurso")])
+
+G.f <- G.f |> group_by(ID, t)|> mutate(Z_Grado=scale(Grado)[,1])
+hist(G.f$Z_Grado)
+# boxplot(Z_Grado~familia, GFE)
+# histogram(~Z_Grado|familia, GFE)
+
+# GFE$color.x <- as.numeric(as.factor(GFE$familia))
+
+# GFE <- subset(GFE, ID != "M_075.1")
+# GFE <- subset(GFE, ID != "M_075.2")
+
+# write.csv(x = Grados, file = "../02salidas/GradosV2.csv", row.names = FALSE)
+write.csv(x = G.f, file = "../02salidas/G,f.csv", row.names = FALSE)
 
 
 
