@@ -68,7 +68,7 @@ median(unique(mlDIT[,c("DIT.final","ID","sp.armonizado")])$DIT.final, na.rm=TRUE
 hist(unique(mlDIT[,c("DIT.final","ID","sp.armonizado")])$DIT.final,
      main="Mediana de TC a nivel global",
      xlab="DIT (mm)",
-     xlim=c(0,8), ylim = c(0,100), 
+     xlim=c(0,8), ylim = c(0,150), 
      las=1, breaks = seq(0,9,0.5))
 abline(v=median(unique(mlDIT[,c("DIT.final","ID","sp.armonizado")])$DIT.final, na.rm=TRUE), col="red", lwd=2, lty=2)
 text(y=90,
@@ -97,7 +97,7 @@ median(unique(mlDIT[,c("DIT.final","sp.armonizado")])$DIT.final, na.rm=TRUE)
 hist(unique(mlDIT[,c("DIT.final","sp.armonizado")])$DIT.final,
      main="Mediana de TC a nivel global valores únicos",
      xlab="DIT (mm)",
-     xlim=c(0,8), ylim = c(0,100),
+     xlim=c(0,8), ylim = c(0,150),
      las=1, breaks = seq(0,9,0.5))
 abline(v=median(unique(mlDIT[,c("DIT.final","sp.armonizado")])$DIT.final, na.rm=TRUE), col="red", lwd=2, lty=2)
 text(y=80,
@@ -121,7 +121,7 @@ text(x = c(1.5,2.5),
 dev.off()
 
 # mediana por matriz
-mediana.ID <- mlDIT |> group_by(ID) |> summarise(mediana.ID = median(unique(DIT.final), na.rm=TRUE))
+mediana.ID <- mlDIT |> dplyr::group_by(ID) |> dplyr::summarise(mediana.ID = median(unique(DIT.final), na.rm=TRUE))
 mediana.ID$mediana.ID[is.na(mediana.ID$mediana.ID)] <- mediana.global
 
 mlDIT2 <- merge(mlDIT, mediana.ID, by="ID")
@@ -130,7 +130,7 @@ mlDIT2$MM <- NA
 mlDIT2$MM[mlDIT2$DIT.final <= mlDIT2$mediana.ID] <- "Pequeña"
 mlDIT2$MM[mlDIT2$DIT.final > mlDIT2$mediana.ID] <- "Grande"
 
-# png(filename = file.path("../03figuras/umbral/","BoxplotMedianaMatriz.png"))
+png(filename = file.path("../03figuras/umbral/","BoxplotMedianaMatriz.png"))
 boxplot(DIT.final~MM, unique(mlDIT2[,c("DIT.final","MM","sp.armonizado")]),
         xlab="Categoria de tamaño",
         ylim=c(0,9),
@@ -231,8 +231,6 @@ boxplot(Grado~ID, datos.analisis)
 # summary(as.factor(datos_insectos$clase_especializacion))
 
 
-
-
 n.categorias.latitud <- 2
 datos.analisis$cuantil.latitud <- ntile(abs(datos.analisis$Latitud), n=n.categorias.latitud)
 histogram(~abs(Latitud)|factor(cuantil.latitud), datos.analisis)#, as.table=TRUE)
@@ -253,10 +251,8 @@ histogram(~abs(Latitud)|factor(cuantil.latitud), datos.analisis)#, as.table=TRUE
 # 
 
 
-
-
-names(datos.analisis2)
 datos.analisis2 <- merge(datos.analisis, datosDIT, by=c("ID","DIT.final"))
+names(datos.analisis2)
 
 # datosDIT$
 write.csv(datos.analisis2,"../02salidas/datos.analisis.categorizado.csv",row.names = FALSE)

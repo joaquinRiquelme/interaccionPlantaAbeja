@@ -7,8 +7,8 @@ base_datos <- readRDS("../00baseDatos/base_datos.RDS")
 # ml <- base_datos$matriz_comp_larga
 ml <- read.csv("../02salidas/ml.plantas.armonizado2.csv")
 unique(ml$ID)
-unique(ml$especie)
-ml$esp <- gsub(ml$especie, replacement = " ", pattern="[.]")
+unique(ml$pol_name)
+ml$esp <- gsub(ml$pol_name, replacement = " ", pattern="[_]")
 sp.ml <- unique(ml$esp)
 
 
@@ -73,7 +73,7 @@ DIT$especies[DIT$Abeja=="Trigona.fuscipennis_s2010"] <- "Trigona.fuscipennis"
 DIT$genero[DIT$Abeja=="Trigona.fuscipennis_s2010"] <- "Trigona"
 DIT$esp[DIT$Abeja=="Trigona.fuscipennis_s2010"] <- "Trigona fuscipennis"
 
-sp.dit <- unique(DIT$esp)
+sp.dit <- sort(unique(DIT$esp))
 
 # tabla para la armonizacion de nombres cientificos ----
 armonizacion <- read.csv("../00baseDatos/Armonizacion nombre-DIT-porfin.csv")
@@ -112,7 +112,7 @@ head(ml.arm)
 summary(is.na(ml.arm$Aceptado)==TRUE)
 summary(is.na(ml.arm$sp.armonizado)==TRUE)
 
-write.csv(ml.arm, file = file.path(dir.salidas,"ml.arm.plantas.abejas.csv"), row.names = FALSE)
+write.csv(ml.arm, file = file.path("../02salidas","ml.arm.plantas.abejas.csv"), row.names = FALSE)
 
 # DIT con nombres armonizados ----
 
@@ -261,5 +261,7 @@ hist(unique(DIT.baseDatos[,c("sp.armonizado","DIT.final")])$DIT.final,
 
 head(DIT.baseDatos)
 
-write.csv(DIT.baseDatos, file.path(dir.salidas, "DIT.baseDatos.csv"), row.names = FALSE)
+write.csv(DIT.baseDatos, file.path("../02salidas", "DIT.baseDatos.csv"), row.names = FALSE)
 unique(DIT.baseDatos$DIT.final)
+
+unique(DIT.baseDatos$sp.armonizado)

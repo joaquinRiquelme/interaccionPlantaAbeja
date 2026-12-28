@@ -1,0 +1,21 @@
+Call:
+polr(formula = clase_especializacion ~ tamano_mm, data = datos_insectos2, 
+    Hess = TRUE)
+
+Coefficients:
+           Value Std. Error t value
+tamano_mm 0.1935    0.06969   2.777
+
+Intercepts:
+    Value   Std. Error t value
+1|2 -0.6026  0.2068    -2.9143
+2|3  0.5062  0.2053     2.4664
+3|4  1.6162  0.2186     7.3942
+
+Residual Deviance: 1148.295 
+AIC: 1156.295 
+               Value Std. Error   t value      p value
+tamano_mm  0.1935170 0.06969423  2.776658 5.492101e-03
+1|2       -0.6026151 0.20677593 -2.914339 3.564429e-03
+2|3        0.5062438 0.20525452  2.466420 1.364713e-02
+3|4        1.6161535 0.21856958  7.394229 1.422315e-13

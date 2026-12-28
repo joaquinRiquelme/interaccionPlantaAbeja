@@ -183,7 +183,7 @@ p2 <- ggplot(pred_prob2,aes(x = x, y = predicted, color = response.level)) +
   theme_minimal(base_size = 13) +
   theme(legend.position = "bottom", strip.face = "bold")
 
-
+p2
 ggsave("../03figuras/AnalisisGradoDIT/OrdinalMixto2.eps",
        plot = p2,
        device = cairo_ps,

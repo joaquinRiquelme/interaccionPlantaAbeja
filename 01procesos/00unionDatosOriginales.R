@@ -293,6 +293,11 @@ codigos076$epiteto[codigos076$epiteto=="aﬀ "] <- "globosa"
 codigos076$epiteto[codigos076$epiteto==""] <- "sp"
 
 codigos076$genero.especie <- paste(codigos076$genero, codigos076$epiteto, sep=".")
+codigos076 <- codigos076[,c("Plant.species.codes","genero.especie")]
+codigos076 <- rbind(codigos076, data.frame(Plant.species.codes="AS", 
+                                           genero.especie="Unidentified.076.sp1"))
+codigos076 <- rbind(codigos076, data.frame(Plant.species.codes="SG2", 
+                                           genero.especie="Unidentified.076.sp2"))
 
 ml.arm.sin76 <- subset(ml.arm, ID!="M_076")
 ml.arm.76 <- subset(ml.arm, ID=="M_076")

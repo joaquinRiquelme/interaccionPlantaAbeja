@@ -1,7 +1,7 @@
 
 datos_insectos2 <- datos_insectos |> 
-  group_by(sp.armonizado.x, familia, Family) |>
-  summarise(DIT=unique(DIT.final),
+  dplyr::group_by(sp.armonizado.x, familia, Family) |>
+  dplyr::summarise(DIT=unique(DIT.final),
             Grado=mean(Grado, na.rm=TRUE),
             Z_Grado=mean(Z_Grado, na.rm=TRUE),
             n.id=length(ID))

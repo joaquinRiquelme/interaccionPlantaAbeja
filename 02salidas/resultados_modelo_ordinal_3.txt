@@ -4,20 +4,16 @@ polr(formula = clase_especializacion ~ tamano_mm, data = datos_insectos,
 
 Coefficients:
            Value Std. Error t value
-tamano_mm 0.2206    0.05602   3.938
+tamano_mm 0.2411     0.0521   4.627
 
 Intercepts:
     Value   Std. Error t value
-1|2 -1.1976  0.1881    -6.3657
-2|3 -0.3168  0.1744    -1.8169
-3|4  0.3249  0.1737     1.8709
-4|5  0.9129  0.1782     5.1228
-5|6  1.5582  0.1873     8.3175
-6|7  2.4536  0.2075    11.8229
+1|2 -0.0475  0.1575    -0.3019
+2|3  1.3707  0.1656     8.2779
 
-Residual Deviance: 2229.83 
-AIC: 2243.83 
-               Value Std. Error   t value      p value
-tamano_mm  0.1699297 0.07525012  2.258198 2.393332e-02
-1|2       -0.2652636 0.21562625 -1.230201 2.186219e-01
-2|3        1.1404615 0.22369391  5.098313 3.426946e-07
+Residual Deviance: 1711.616 
+AIC: 1717.616 
+               Value Std. Error    t value      p value
+tamano_mm  0.2410727 0.05209671  4.6274086 3.702695e-06
+1|2       -0.0475406 0.15747889 -0.3018855 7.627393e-01
+2|3        1.3707202 0.16558839  8.2778764 1.253913e-16

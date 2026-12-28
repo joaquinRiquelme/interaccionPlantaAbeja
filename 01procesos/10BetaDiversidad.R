@@ -2641,7 +2641,7 @@ hist(G.f$Z_Grado)
 # GFE <- subset(GFE, ID != "M_075.2")
 
 # write.csv(x = Grados, file = "../02salidas/GradosV2.csv", row.names = FALSE)
-write.csv(x = G.f, file = "../02salidas/G,f.csv", row.names = FALSE)
+write.csv(x = G.f, file = "../02salidas/G.f.csv", row.names = FALSE)
 
 
 

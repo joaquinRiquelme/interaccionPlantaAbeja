@@ -5,20 +5,32 @@ library(lattice)
 # base_datos <- readRDS("../00baseDatos/base_datos.RDS")
 
 # ml.arm <- read.csv("../01procesos/ml.arm.csv")
+# ml.arm0 <- read.csv("../02salidas/ml.arm.plantas.abejas.csv")
+
 ml.arm <- read.csv("../02salidas/ml.abejas.csv")
+ml.arm[(ml.arm$genero.x!=ml.arm$genero.y),]
+ml.arm$genero.x <- NULL
+ml.arm$genero <- ml.arm$genero.y
+ml.arm$genero.y <- NULL
+
 head(ml.arm)
+
+table(ml.arm$ID)
+# table(ml.arm0$ID)
 
 ml.arm$planta <- ml.arm$Especie.planta.nuevo
 ml.arm$interaccion <- ml.arm$interaccionn
+head(ml.arm)
 
-ml.arm2 <- ml.arm |> group_by(ID, sp.armonizado, planta) |> 
+ml.arm2 <- ml.arm |> group_by(ID, pol_name, plant_name_nuevo, plant_family) |> 
   mutate(interaccion=as.numeric(sum(interaccion, na.rm = TRUE)>0))
 
 # ml <- base_datos$matriz_comp_larga
 head(ml.arm2)
 ml.arm2$Bases.de.datos <- NULL
-ml.arm2$X <- NULL
 ml <- unique(subset(ml.arm2, interaccion > 0))
+ml$Familia.planta <- ml$plant_family
+ml$planta <- ml$plant_name_nuevo
 # ml <- subset(ml, !is.na(Familia.planta))
 # especie <- base_datos$especies
 # vegan::diversity(x = table(), index = "shannon")
@@ -27,25 +39,25 @@ ml <- unique(subset(ml.arm2, interaccion > 0))
 
 # diversity(x = , groups = ml$ID)
 
-GFE <- ml |> group_by(ID, familia, sp.armonizado) |>
-  summarise(Grado=sum(interaccion==1),
+GFE <- ml |> dplyr::group_by(ID, sp.armonizado, familia) |>
+  dplyr::summarise(Grado=sum(interaccion==1),
          Grado.familia=length(unique(Familia.planta)),
          GFE=diversity(x=table(Familia.planta), index = "shannon")
          ) |>
   unique()
   # select(c(-planta,-interaccion)) |> 
 head(GFE)
-hist(GFE$GFE)
+hist(GFE$Grado)
 
-n.plantas.ID <- ml |> group_by(ID)|> summarise(
+n.plantas.ID <- ml |> dplyr::group_by(ID)|> dplyr::summarise(
   n.plantas.ID=length(unique(planta))
 )
 
-n.familias.ID <- ml |> group_by(ID)|> summarise(
+n.familias.ID <- ml |> dplyr::group_by(ID)|> dplyr::summarise(
   n.familias.ID=length(unique(Familia.planta))
 )
 
-grado.maximo.ID <- GFE |> group_by(ID)|> summarise(
+grado.maximo.ID <- GFE |> dplyr::group_by(ID)|> dplyr::summarise(
   grado.maximo.ID=max(unique(Grado))
 )
 
@@ -65,7 +77,7 @@ boxplot(Grado~familia, main="Boxplot de Grado por familia, todas las matrices",G
 
 boxplot(Grado.familia~familia, main="Boxplot de numeros de familias de plantas, todas las matrices", GFE); summary(GFE$n.familia)
 hist(GFE$Grado.familia, main="Histograma de numeros de familias de plantas, todas las matrices"); abline(h=summary(GFE$Grado.familia))
-histogram(~n.familia|familia, main="Histograma de numeros de familias de plantas por familias de abejas,\n  todas las matrices", GFE)
+histogram(~n.familias.ID|familia, main="Histograma de numeros de familias de plantas por familias de abejas,\n  todas las matrices", GFE)
 
 boxplot(GFE$Grado.relativo, main="Boxplot de Grado relativo, todas las matrices"); summary(GFE$Grado.relativo)
 boxplot(Grado.relativo~familia, main="Boxplot de Grado relativo, todas las matrices", GFE); summary(GFE$Grado.relativo)
@@ -98,9 +110,9 @@ boxplot(Z_Grado~familia, GFE)
 histogram(~Z_Grado|familia, GFE)
 
 # GFE$color.x <- as.numeric(as.factor(GFE$familia))
-
-GFE <- subset(GFE, ID != "M_075.1")
-GFE <- subset(GFE, ID != "M_075.2")
+table(GFE$ID)
+# GFE <- subset(GFE, ID != "M_075.1")
+# GFE <- subset(GFE, ID != "M_075.2")
 
 # write.csv(x = Grados, file = "../02salidas/GradosV2.csv", row.names = FALSE)
 write.csv(x = GFE, file = "../02salidas/GFE.csv", row.names = FALSE)

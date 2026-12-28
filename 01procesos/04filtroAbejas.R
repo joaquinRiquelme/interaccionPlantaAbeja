@@ -134,7 +134,7 @@ unique(ml.esp.abe$especie)
 
 ml.esp.abe <- unique(ml.esp.abe)
 
-write.csv(ml.esp.abe, file.path(dir.salidas,"ml.abejas.csv"),row.names = FALSE)
+write.csv(ml.esp.abe, file.path("../02salidas","ml.abejas.csv"),row.names = FALSE)
 # guardar tabla resultante en una lista de salida 
 
 # matrices.abejas <- list(ml.esp.abe)

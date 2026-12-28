@@ -15,7 +15,7 @@ library(ggpubr) # Para agregar p-values fácilmente
 library(moments)
 
 # 1. Simulación de Datos de Ejemplo
-set.seed(42) # Para reproducibilidad
+set.seed(123) # Para reproducibilidad
 
 # Generamos 200 observaciones simulando una comunidad de insectos
 n_obs <- 200
@@ -155,7 +155,7 @@ summary(modelo_logistico)
 # Para ggplot2, necesitamos que la variable categórica sea numérica (0 y 1).
 # Creamos una variable temporal para el gráfico: 1 = Generalista, 0 = Especialista.
 
-datos_insectos$clase_especializacion_binaria <- ifelse(datos_insectos$clase_especializacion == "2.Generalista", 1, 0)
+# datos_insectos$clase_especializacion_binaria <- ifelse(datos_insectos$clase_especializacion == "2.Generalista", 1, 0)
 
 datos_insectos$clase_especializacion <- ntile(datos_insectos$Z_Grado, n=2)
 datos_insectos$clase_especializacion_binaria <- ifelse(datos_insectos$clase_especializacion == "2", 1, 0)
@@ -477,8 +477,8 @@ library(MASS)
 head(datos_insectos)
 
 datos_insectos2 <- datos_insectos |> 
-  group_by(sp.armonizado.x, familia, Family) |>
-  summarise(DIT=unique(DIT.final),
+  dplyr::group_by(sp.armonizado.x, familia, Family) |>
+  dplyr::summarise(DIT=unique(DIT.final),
             Grado=mean(Grado, na.rm=TRUE),
             Z_Grado=mean(Z_Grado, na.rm=TRUE))
 
@@ -529,7 +529,7 @@ tabla_final <- cbind(tabla_coef, "p value" = p)
 print(tabla_final)
 
 sink("../02salidas/resultados_modelo_ordinal_3.txt")
-summary(modelo_ord)
+summary(modelo_ord3)
 print(tabla_final)
 sink()
 
@@ -594,7 +594,7 @@ tabla_final <- cbind(tabla_coef, "p value" = p)
 print(tabla_final)
 
 sink("../02salidas/resultados_modelo_ordinal_3_mayor1.txt")
-summary(modelo_ord)
+summary(modelo_ord4)
 print(tabla_final)
 sink()
 
@@ -637,7 +637,7 @@ tabla_final <- cbind(tabla_coef, "p value" = p)
 print(tabla_final)
 
 sink("../02salidas/resultados_modelo_ordinal_3.txt")
-summary(modelo_ord)
+summary(modelo_ord3)
 print(tabla_final)
 sink()
 
@@ -656,7 +656,7 @@ tabla_final <- cbind(tabla_coef, "p value" = p)
 print(tabla_final)
 
 sink("../02salidas/resultados_modelo_ordinal_4.txt")
-summary(modelo_ord)
+summary(modelo_ord4)
 print(tabla_final)
 sink()
 
