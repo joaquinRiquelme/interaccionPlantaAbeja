@@ -50,6 +50,8 @@ datos_insectos$grado_num <- datos_insectos$Grado
 # datos_insectos$grado_num <- datos_insectos$Grado
 datos_insectos <- subset(datos_insectos, !is.na(grado_num))
 
+datos_insectos$clase_especializacion <- ntile(datos_insectos$Z_Grado, n=2)
+datos_insectos$clase_especializacion_binaria <- ifelse(datos_insectos$clase_especializacion == "2", 1, 0)
 
 # ==============================================================================
 # ANÁLISIS 1: X Categórica -> Y Continua
@@ -829,29 +831,24 @@ dev.off()
 library(networkD3)
 
 # Datos para Sankey: flujo de familias entre sitios
+datos_insectos$tamano_clase <- as.factor(datos_insectos$T3)
+datos_insectos$clase_especializacion <- ntile(datos_insectos$Z_Grado, n=2)
+datos_insectos$clase_especializacion_binaria <- ifelse(datos_insectos$clase_especializacion == "2", 1, 0)
+datos_insectos$clase_especializacion <- as.factor(datos_insectos$clase_especializacion)
 table(datos_insectos$tamano_clase, datos_insectos$clase_especializacion)
 
-nodes <- data.frame(name = c("Especialista", "Generalista", "Pequeña", "Mediana", "Grande"))
+nodes <- data.frame(name = c("Specialist", "Generalist", "Small", "Medium", "Large"))
 links <- data.frame(
   source = c(0,0,0,1,1,1),  # PNM=0, PNS=1
   target = c(2,3,4,2,3,4),  # Familias
-  value = c(111,101,77,82,91,115) # Abundancia aproximada
-)
-
-
-table(datos_insectos$T3, datos_insectos$clase_especializacion)
-nodes <- data.frame(name = c("Especialista", "Generalista", "Pequeña", "Mediana", "Grande"))
-links <- data.frame(
-  source = c(0,0,0,1,1,1),  # PNM=0, PNS=1
-  target = c(2,3,4,2,3,4),  # Familias
-  value = c(129,103,57,94,109,85) # Abundancia aproximada
+  value = c(164,135,65,114,152,97) # Abundancia aproximada
 )
 
 aaa <- sankeyNetwork(Links = links, Nodes = nodes, Source = "source", Target = "target",
                      Value = "value", NodeID = "name", fontSize = 12, nodeWidth = 30)
 
 
-png("sankey.png", width=1080, height = 920)
+png("../03figuras/sankey.png", width=1080, height = 920)
 print(aaa)
 dev.off()
 

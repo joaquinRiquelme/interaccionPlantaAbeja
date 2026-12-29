@@ -168,6 +168,15 @@ datosDIT$T3[datosDIT$DIT.final<= 2.2] <- "G1"
 datosDIT$T3[datosDIT$DIT.final> 2.2 & datosDIT$DIT.final<= 3.9] <- "G2"
 datosDIT$T3[datosDIT$DIT.final> 3.9 ] <- "G3"
 
+aux123 <- unique(datosDIT[,c("T3","DIT.final","sp.armonizado")])
+aux123 <- subset(aux123, !is.na(DIT.final))
+table(aux123$T3)
+
+cuan123 <- unique(datosDIT[,c("cuantil","DIT.final","sp.armonizado")])
+cuan123 <- subset(cuan123, !is.na(DIT.final))
+table(cuan123$cuantil)
+
+
 # datos_insectos$tamano_clase[datos_insectos$tamano_mm <= 2.2] <- "1.Pequeño"
 # datos_insectos$tamano_clase[datos_insectos$tamano_mm > 2.2 & datos_insectos$tamano_mm <= 3.9] <- "2.Mediano"
 # datos_insectos$tamano_clase[datos_insectos$tamano_mm > 3.9] <- "3.Grande"

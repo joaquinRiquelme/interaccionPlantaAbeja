@@ -24,7 +24,7 @@ datos_insectos$clase_especializacion8 <- ntile(datos_insectos$Z_Grado, n=8)
 datos_ajuste<- unique(data.frame(
   ID = factor(datos_insectos$ID),
   DIT = datos_insectos$DIT.final,
-  Esp= datos_insectos$sp.armonizado.x,
+  Esp= datos_insectos$sp.armonizado,
   Z_Grado = datos_insectos$Z_Grado,
   GGT2 = factor(datos_insectos$clase_especializacion2),
   GGT3 = factor(datos_insectos$clase_especializacion3),
@@ -39,10 +39,11 @@ datos_ajuste<- unique(data.frame(
 datos_ajuste2 <- unique(datos_ajuste[,c("DIT","Esp")])
 png("../03figuras/EstadisticaDescriptiva/Distribucion_DIT.png")
 par(mfrow=c(2,1))
-boxplot(datos_ajuste2$DIT,  main="Distribución de DIT", horizontal = TRUE, ylim=c(0,9),xlab="", frame=FALSE)
-hist(datos_ajuste2$DIT, xlim=c(0,9), xlab="DIT (mm)", las=1, main="", ylim=c(0,100))
+boxplot(datos_ajuste2$DIT,  main="", horizontal = TRUE, ylim=c(0,9),xlab="", frame=FALSE)
+# abline(v=median(datos_ajuste2$DIT), col="red",lty=2,lwd=2)
+hist(datos_ajuste2$DIT, xlim=c(0,9), xlab="Intertegular distance (mm)", las=1, main="", ylim=c(0,110))
 abline(v=median(datos_ajuste2$DIT), col="red",lty=2,lwd=2)
-text(x=median(datos_ajuste2$DIT)*1.5, y=95, labels = paste("Median =", round(median(datos_ajuste2$DIT),2)))
+text(x=median(datos_ajuste2$DIT)*1.55, y=100, labels = paste("Median =", round(median(datos_ajuste2$DIT),2)))
 dev.off()
 
 sink("../02salidas/Est_DIT.txt")
@@ -52,10 +53,10 @@ sink()
 
 png("../03figuras/EstadisticaDescriptiva/Distribucion_Z_Grado.png")
 par(mfrow=c(2,1))
-boxplot(datos_ajuste$Z_Grado, horizontal = TRUE, ylim=c(-2,11),xlab="",main="Distribución de Z Grado", frame=FALSE)
-hist(datos_ajuste$Z_Grado, xlim=c(-2,11),las=1, xlab="Z Grado",main="")
+boxplot(datos_ajuste$Z_Grado, horizontal = TRUE, ylim=c(-2,11),xlab="",main="", frame=FALSE)
+hist(datos_ajuste$Z_Grado, xlim=c(-2,11),las=1, xlab="Standardized degree (z-degree)",main="")
 abline(v=median(datos_ajuste$Z_Grado, na.rm=TRUE), col="red",lty=2,lwd=2)
-text(x=1.5, y=200, labels = paste("Median =", round(median(datos_ajuste$Z_Grado, na.rm = TRUE),2)))
+text(x=1.55, y=390, labels = paste("Median =", round(median(datos_ajuste$Z_Grado, na.rm = TRUE),2)))
 dev.off()
 
 sink("../02salidas/Est_Z_Grado.txt")

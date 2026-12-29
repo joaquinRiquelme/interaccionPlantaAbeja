@@ -34,7 +34,7 @@ histogram(~ DIT.final | familia, data = dac.sinna,
           layout=c(1,6),
           type="percent",
           as.table=TRUE,
-          xlab="DIT (mm)",
+          xlab="Intertegular distance (mm)",
           breaks = seq(from=0,to=9,by=0.5),
           ylim=c(0,60),
           panel = function(x, ...) {
