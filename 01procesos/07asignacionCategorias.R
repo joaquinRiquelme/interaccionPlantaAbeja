@@ -8,6 +8,8 @@ head(datos.analisis)
 originales.dit <- unique(datos.analisis[!is.na(datos.analisis$DIT.final),c("sp.armonizado","DIT.final")])
 datos_insectos <- unique(datos.analisis)
 
+dim(originales.dit)
+
 
 setdiff(originales.dit$sp.armonizado, datos_insectos$sp.armonizado)
 
@@ -28,15 +30,20 @@ setdiff(ml$sp.armonizado, originales.dit$sp.armonizado)
 # # ml$plantas <- NULL
 # head(ml)
 
-mlDIT <- merge(ml, datos.analisis, by=c("sp.armonizado"))
+mlDIT <- unique(merge(ml, datos.analisis, by=c("sp.armonizado", "ID")))
+
+table(mlDIT$ID)
+head(unique(mlDIT[,c("ID", "sp.armonizado","plant_name_nuevo","interaccion")]))
+
 mlDIT <- subset(mlDIT, interaccion>0)
 mlDIT$interaccion <- NULL
 mlDIT$X <- NULL
 mlDIT <- unique(mlDIT)
 head(mlDIT)
 sort(table(mlDIT$esp), decreasing = TRUE)
-
-
+head(mlDIT)
+mlDIT.sinna <- subset(mlDIT, !is.na(DIT.final))
+unique(mlDIT.sinna$esp)
 # mlDIT_sin <- subset(mlDIT, !is.element(especie,c ("Apis.mellifera", "Apis.mellifera.Linnaeus")))
 
 medianas.tot <- unique(mlDIT[,c("DIT.final","sp.armonizado")])$DIT.final
@@ -49,7 +56,7 @@ hist(unique(mlDIT$DIT.final))
 hist(unique(mlDIT$log.DIT))
 
 
-mlDIT$ID <- mlDIT$ID.x
+# mlDIT$ID <- mlDIT$ID.x
 # mediana global
 mediana.global <- median(unique(mlDIT[,c("DIT.final","ID","sp.armonizado")])$DIT.final, na.rm=TRUE)
 mediana.global2 <- median(unique(mlDIT[,c("DIT.final","sp.armonizado")])$DIT.final, na.rm=TRUE)
@@ -153,7 +160,7 @@ datosDIT$cuantil <- ntile(datosDIT$DIT.final, n=3)
 datosDIT2$cuantil <- ntile(datosDIT2$DIT.final, n=3)
 table(datosDIT$cuantil)
 table(datosDIT2$cuantil)
-histogram(~DIT.final|factor(cuantil), datosDIT, as.table=TRUE)
+histogram(~DIT.final|factor(cuantil), datosDIT, as.table=TRUE, layout=c(1,3))
 table(datosDIT$cuantil)
 
 datosDIT$T3 <- NA
@@ -173,7 +180,7 @@ print(histogram(~DIT.final|factor(T3), datosDIT, as.table=TRUE, type = "count", 
 dev.off()
 
 png("CategoriasCuantiles.png")
-print(histogram(~DIT.final|factor(cuantil), datosDIT, as.table=TRUE, type = "count"))
+print(histogram(~DIT.final|factor(cuantil), datosDIT, as.table=TRUE, type = "count", layout=c(3,1)))
 dev.off()
 
 
@@ -251,11 +258,16 @@ histogram(~abs(Latitud)|factor(cuantil.latitud), datos.analisis)#, as.table=TRUE
 # 
 
 
-datos.analisis2 <- merge(datos.analisis, datosDIT, by=c("ID","DIT.final"))
+datos.analisis2 <- merge(datos.analisis, datosDIT, by=c("ID","DIT.final", "sp.armonizado"))
 names(datos.analisis2)
+summary(datos.analisis2)
+datos.analisis2 <- subset(datos.analisis2, !is.na(DIT.final))
 
 # datosDIT$
 write.csv(datos.analisis2,"../02salidas/datos.analisis.categorizado.csv",row.names = FALSE)
+
+stop()
+
 
 # write.csv(mlDIT.nueva, file = "../02salidas/tabla_umbral_mediana.csv", row.names = FALSE)
 # mlDIT.nueva.con <- mlDIT.nueva

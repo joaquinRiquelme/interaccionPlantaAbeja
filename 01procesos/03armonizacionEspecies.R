@@ -1,6 +1,7 @@
 library(rgbif)
 library(dplyr)
 library("taxize")
+library(tidyverse)
 library(lattice)
 
 base_datos <- readRDS("../00baseDatos/base_datos.RDS")
@@ -67,6 +68,9 @@ DIT$Abeja[DIT$esp=="Lassioglossum.fuscipenne_025"] <- "Lasioglossum.fuscipenne_0
 DIT$especies[DIT$esp=="Lassioglossum fuscipenne"] <- "Lasioglossum.fuscipenne" 
 DIT$genero[DIT$esp=="Lassioglossum fuscipenne"] <- "Lasioglossum" 
 DIT$Familia[DIT$esp=="Lassioglossum fuscipenne"] <- "Halictidae" 
+
+# es con una s al principio Lasioglossum fuscipenne
+# Lassioglossum fuscipenne
 
 DIT$Abeja[DIT$Abeja=="Trigona_fuscipennis_s2010"] <- "Trigona.fuscipennis_s2010" 
 DIT$especies[DIT$Abeja=="Trigona.fuscipennis_s2010"] <- "Trigona.fuscipennis" 
@@ -245,6 +249,8 @@ DIT2 <- subset(DIT2, !is.na(DIT.final) )
 DIT2 <- unique(DIT2)
 dim(unique(DIT2[,c("Genus_and_species","DIT.final")]))
 
+head(DIT2)
+DIT2$Genus_and_species[DIT2$Genus_and_species=="Lassioglossum fuscipenne"] <- "Lasioglossum fuscipenne"
 
 ml.dit.arm <- merge(ml.arm, DIT2, by.x="sp.armonizado", by.y="Genus_and_species", all.x=TRUE)
 ml.dit.arm.dit <- subset(ml.dit.arm, !is.na(DIT.final))

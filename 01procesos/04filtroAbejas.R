@@ -23,6 +23,7 @@ library(beepr)
 # head(ml)
 
 matriz_comp_larga <- read.csv("../02salidas/ml.arm.plantas.abejas.csv")
+dim(matriz_comp_larga)
 head(matriz_comp_larga)
 
 matriz_comp_larga$genero <- substr(matriz_comp_larga$sp.armonizado, start = 1, stop = regexpr(pattern = " ", text = matriz_comp_larga$sp.armonizado, fixed = TRUE)-1)
@@ -48,6 +49,10 @@ vector.generos <- vector.generos[vector.generos!=""]
 
 
 ids.gbif <- get_gbifid_(vector.generos); beepr::beep(sound=8)
+
+# amegilla.gbif <- get_gbifid_("Amegilla")# beepr::beep(sound=8)
+# amegilla.gbif <- get_gbifid_("Amegilla")# beepr::beep(sound=8)
+
 # ids.gbif500 <- get_gbifid_(vector.generos500); beepr::beep(sound=8)
 # ids.gbif1000 <- get_gbifid_(vector.generos1000); beepr::beep(sound=8)
 # ids.gbif1500 <- get_gbifid_(vector.generos1500); beepr::beep(sound=8)
@@ -61,6 +66,7 @@ ids.gbif <- get_gbifid_(vector.generos); beepr::beep(sound=8)
 # ids.gbif <- ids.gbif[-1574]
 # ids.gbif
 list.generos <- lapply(ids.gbif, function(x){
+# list.generos <- lapply(amegilla.gbif, function(x){
   x <- data.frame(x)
   if(nrow(x)>1){
     x2 <- x[ x$kingdom=="Animalia" &
@@ -115,7 +121,7 @@ write.csv(esp3, "../02salidas/especies3.csv", row.names = FALSE)
 especie <- esp3
 
 # merge entre tabla de interacciones y de especies
-ml.esp <- merge(matriz_comp_larga, especie, by.x="esp", by.y="especie", all.x=TRUE)
+ml.esp <- merge(matriz_comp_larga, especie, by.x="sp.armonizado", by.y="especie", all.x=TRUE)
 
 table(ml.esp$familia)
 
@@ -130,11 +136,13 @@ ml.esp.abe <- ml.esp |>
                         "Strenitidae"))
 
 head(ml.esp.abe)
-unique(ml.esp.abe$especie)
+unique(ml.esp.abe$sp.armonizado)
 
 ml.esp.abe <- unique(ml.esp.abe)
 
 write.csv(ml.esp.abe, file.path("../02salidas","ml.abejas.csv"),row.names = FALSE)
+
+
 # guardar tabla resultante en una lista de salida 
 
 # matrices.abejas <- list(ml.esp.abe)

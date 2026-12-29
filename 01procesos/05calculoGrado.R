@@ -100,9 +100,11 @@ boxplot(GFE~familia, GFE)
 histogram(~GFE|familia, GFE)
 
 library(psych)
+png("../03figuras/CorrelacionGrados.png")
 pairs.panels(GFE[,c("Grado", "Grado.familia",
                     "Grado.relativo","Grado.relativo.recurso","Grado.relativo.familias",
                     "GFE")])
+dev.off()
 
 GFE <- GFE |> group_by(ID)|> mutate(Z_Grado=scale(Grado)[,1])
 hist(GFE$Z_Grado)

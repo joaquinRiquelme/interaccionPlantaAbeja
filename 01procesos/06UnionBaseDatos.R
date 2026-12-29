@@ -99,8 +99,84 @@ pairs.panels(unique(GyTC[,c("Grado","Grado.relativo","Z_Grado","DIT.final")]))
 write.csv(GyTC, file = "../02salidas/GyTCV2.csv", row.names = FALSE)
 
 
-geo <- read.csv("../02salidas/ubicacion.csv")
+geo <- read.csv("../00baseDatos/tablas/ubicacion.geografica.csv")
+
+m60 <- geo[geo$ID=="M_060",]
+m60$ID <- "M_060.1"
+
+m602 <- m60
+m602$ID <- "M_060.2"
+
+
+m61 <- geo[geo$ID=="M_061",]
+m61$ID <- "M_061.1"
+
+m612 <- m61
+m612$ID <- "M_061.2"
+
+m613 <- m61
+m613$ID <- "M_061.3"
+
+m614 <- m61
+m614$ID <- "M_061.4"
+
+m615 <- m61
+m615$ID <- "M_061.5"
+
+m616 <- m61
+m616$ID <- "M_061.6"
+
+m72 <- geo[geo$ID=="M_072",]
+m72$ID <- "M_072.1"
+
+m722 <- m72
+m722$ID <- "M_072.2"
+
+m723 <- m72
+m723$ID <- "M_072.3"
+
+m724 <- m72
+m724$ID <- "M_072.4"
+
+m725 <- m72
+m725$ID <- "M_072.5"
+
+m726 <- m72
+m726$ID <- "M_072.6"
+
+m727 <- m72
+m727$ID <- "M_072.7"
+
+m728 <- m72
+m728$ID <- "M_072.8"
+
+m729 <- m72
+m729$ID <- "M_072.9"
+
+m7210 <- m72
+m7210$ID <- "M_072.10"
+
+m7211 <- m72
+m7211$ID <- "M_072.11"
+
+m7212 <- m72
+m7212$ID <- "M_072.12"
+
+m79 <- geo[geo$ID=="M_079",]
+m79$ID <- "M_079.1"
+
+m792 <- m79
+m792$ID <- "M_079.2"
+
+
+geo <- rbind(geo, m60, m602, m61, m612, m613, m614, m615, m616,
+             m72, m722, m723, m724, m725, m726, m727, m728, m729, m7210, m7211, m7212,
+             m79, m792)
 
 datos.analisis <- merge(geo, GyTC, by="ID", all.y=TRUE)
-
+datos.analisis$Family <- NULL
+datos.analisis <- unique(datos.analisis)
 write.csv(datos.analisis, "../02salidas/datos.analisis.csv",row.names = FALSE)
+
+datos.analisis.sin.nadit <- subset(datos.analisis, !is.na(DIT.final))
+sort(unique(datos.analisis.sin.nadit$sp.armonizado))

@@ -11,20 +11,19 @@ library("ggmap")
 dac <- read.csv("../02salidas/datos.analisis.categorizado.csv")
 
 dac.sinna <- subset(dac, !is.na(DIT.final) )
-dac.sinna <- unique(dac.sinna[,c("DIT.final","familia","sp.armonizado.x")])
+dac.sinna <- unique(dac.sinna[,c("DIT.final","familia","sp.armonizado")])
 library(lattice)
-
-
-media.dit <- dac.sinna |> group_by(familia) |> summarise(mean=mean(DIT.final, na.rm=TRUE))
-media.dit <- media.dit[order(media.dit$mean),]
-
-textos_por_panel <- table(dac.sinna$familia)
-textos_por_panel <- paste("n =", textos_por_panel)
 
 
 media.dit$familia <- factor(media.dit$familia, levels = c("Halictidae","Andrenidae","Colletidae","Megachilidae","Melittidae","Apidae"))
 dac.sinna$familia <- factor(dac.sinna$familia, levels = c("Halictidae","Andrenidae","Colletidae","Megachilidae","Melittidae","Apidae"))
 levels(dac.sinna$familia)
+
+media.dit <- dac.sinna |> group_by(familia) |> summarise(mean=mean(DIT.final, na.rm=TRUE))
+media.dit <- media.dit[order(media.dit$mean),]
+textos_por_panel <- table(dac.sinna$familia)
+textos_por_panel <- paste("n =", textos_por_panel)
+
 
 
 colores_paneles <- c("orange","skyblue","lightseagreen","yellow","blue","deeppink")
@@ -99,19 +98,19 @@ dev.off()
 # 
 pairs.panels(unique(dac[,c("Grado","DIT.final")]))
 
-boxplot(tamano_mm~tamano_clase,datos_insectos)
+boxplot(DIT.final~cuantil,dac)
 abline(h=c(2.2,3.9))
 
 par(mfrow=c(2,1))
-hist(datos_insectos$grado_num)
-abline(v=(summary(datos_insectos$grado_num)[c(2,3,5)]))
-boxplot(datos_insectos$grado_num, horizontal = TRUE)
-abline(v=(summary(datos_insectos$grado_num)[c(2,3,5)]))
+hist(dac$Grado)
+abline(v=(summary(dac$Grado)[c(2,3,5)]))
+boxplot(dac$Grado, horizontal = TRUE)
+abline(v=(summary(dac$Grado)[c(2,3,5)]))
 
 png("boxplot_ZScore_matriz.png")
-boxplot(grado_num~ID, subset(datos_insectos),ylim=c(-1.5,6))
+boxplot(Z_Grado~ID, subset(dac),ylim=c(-1.5,6))
 # abline(h=summary(subset(datos_insectos)$grado_num)[3], col="blue")
-abline(h=median(datos_insectos$grado_num), col="red", lwd=2)
+abline(h=median(dac$Z_Grado, na.rm = TRUE), col="red", lwd=2)
 dev.off()
 
 

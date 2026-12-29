@@ -16,7 +16,7 @@ library(moments)
 
 # 1. Simulación de Datos de Ejemplo
 set.seed(123) # Para reproducibilidad
-
+hist(rnorm(100))
 # Generamos 200 observaciones simulando una comunidad de insectos
 n_obs <- 200
 
@@ -33,9 +33,9 @@ datos_insectos
 skewness(datos_insectos$Grado) 
 skewness(datos_insectos$Z_Grado) 
 skewness(datos_insectos$Grado.relativo) 
-skewness(datos_insectos$Z_Grado.relativo) 
+# skewness(datos_insectos$Z_Grado.relativo) 
 skewness(datos_insectos$Grado.relativo.familias) 
-skewness(datos_insectos$Z_Grado.relativo.familias) 
+# skewness(datos_insectos$Z_Grado.relativo.familias) 
 skewness(datos_insectos$n.familia) 
 hist(datos_insectos$Z_Grado)
 hist(datos_insectos$Grado)
@@ -61,7 +61,8 @@ if(n.categorias.dit!=1 & n.categorias.grado ==1){
 
   
 print("--- 1A. ANOVA Clásico ---")
-modelo_anova <- aov(grado_num ~ tamano_clase, data = datos_insectos)
+datos_insectos$cuantil <- as.factor(datos_insectos$cuantil)
+modelo_anova <- aov(grado_num ~ cuantil, data = datos_insectos)
 summary(modelo_anova)
 
 
@@ -69,7 +70,7 @@ summary(modelo_anova)
 
 # 4. Visualizar con ggplot2 y ggpubr
 png("Anova.png")
-ggplot(datos_insectos, aes(x = tamano_clase, y = grado_num, fill = tamano_clase)) +
+ggplot(datos_insectos, aes(x = cuantil, y = Z_Grado, fill = cuantil)) +
   geom_boxplot(alpha = 0.7) +
   theme_minimal() +
   # Añade comparaciones de Tukey (o wilcox/t.test)
