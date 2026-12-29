@@ -3,32 +3,33 @@ Cumulative Link Mixed Model fitted with the Laplace approximation
 formula: GGT6 ~ DIT + (1 | ID) + (1 | Esp)
 data:    datos_ajuste
 
- link  threshold nobs logLik   AIC     niter     max.grad cond.H 
- logit flexible  657  -1139.85 2295.70 617(1873) 3.30e-04 2.2e+02
+ link  threshold nobs logLik   AIC     niter      max.grad cond.H 
+ logit flexible  727  -1272.78 2561.56 1308(3927) 1.92e-04 2.4e+02
 
 Random effects:
  Groups Name        Variance Std.Dev.
- Esp    (Intercept) 0.7257   0.8519  
- ID     (Intercept) 0.5596   0.7481  
-Number of groups:  Esp 417,  ID 79 
+ Esp    (Intercept) 0.60940  0.7806  
+ ID     (Intercept) 0.09744  0.3121  
+Number of groups:  Esp 475,  ID 72 
 
 Coefficients:
     Estimate Std. Error z value Pr(>|z|)    
-DIT  0.23520    0.07086   3.319 0.000902 ***
+DIT  0.22054    0.06516   3.385 0.000712 ***
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 Threshold coefficients:
-    Estimate Std. Error z value
-1|2 -1.21780    0.27884  -4.367
-2|3 -0.06222    0.27105  -0.230
-3|4  0.83577    0.27804   3.006
-4|5  1.70877    0.29262   5.840
-5|6  2.79516    0.31866   8.772
-       Estimate Std. Error    z value     Pr(>|z|)
-1|2 -1.21780044 0.27883609 -4.3674419 1.257102e-05
-2|3 -0.06221656 0.27105139 -0.2295379 8.184509e-01
-3|4  0.83577142 0.27804205  3.0059173 2.647810e-03
-4|5  1.70877418 0.29262192  5.8395290 5.234860e-09
-5|6  2.79515959 0.31865578  8.7717210 1.759559e-18
-DIT  0.23520174 0.07085795  3.3193416 9.022997e-04
+     Estimate Std. Error z value
+1|2 -1.060771   0.228767  -4.637
+2|3 -0.004853   0.223792  -0.022
+3|4  0.818462   0.227545   3.597
+4|5  1.646489   0.237129   6.943
+5|6  2.724392   0.258330  10.546
+(9 observations deleted due to missingness)
+        Estimate Std. Error     z value     Pr(>|z|)
+1|2 -1.060771465 0.22876673 -4.63691310 3.536510e-06
+2|3 -0.004852636 0.22379160 -0.02168373 9.827002e-01
+3|4  0.818462415 0.22754549  3.59691770 3.220103e-04
+4|5  1.646488754 0.23712908  6.94342821 3.826971e-12
+5|6  2.724392078 0.25832980 10.54617830 5.290548e-26
+DIT  0.220544603 0.06515522  3.38491071 7.120141e-04

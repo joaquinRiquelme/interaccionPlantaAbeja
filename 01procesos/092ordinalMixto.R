@@ -127,42 +127,55 @@ sink()
 
 
 # Predicciones marginales en función de la cobertura y el tipo de manejo
+# Averages over all factor levels of ID and Esp instead of fixing to M_001 / Apis mellifera
 pred_prob2 <- ggpredict(
   modelo_abejas2, 
-  terms = c("DIT [all]")
-)
+  terms = "DIT [all]", 
+  margin = "marginalmeans")
 
 pred_prob3 <- ggpredict(
   modelo_abejas3, 
-  terms = c("DIT [all]")
+  terms = c("DIT [all]"), 
+  margin = "marginalmeans"
 )
 
 pred_prob4 <- ggpredict(
   modelo_abejas4, 
-  terms = c("DIT [all]")
+  terms = c("DIT [all]"), 
+  margin = "marginalmeans"
 )
 
 pred_prob5 <- ggpredict(
   modelo_abejas5, 
-  terms = c("DIT [all]")
+  terms = c("DIT [all]"), 
+  margin = "marginalmeans"
 )
 
 pred_prob6 <- ggpredict(
   modelo_abejas6, 
-  terms = c("DIT [all]")
+  terms = c("DIT [all]"), 
+  margin = "marginalmeans"
 )
 
 pred_prob7 <- ggpredict(
   modelo_abejas7, 
-  terms = c("DIT [all]")
+  terms = c("DIT [all]"), 
+  margin = "marginalmeans"
 )
 
 pred_prob8 <- ggpredict(
   modelo_abejas8, 
-  terms = c("DIT [all]")
+  terms = c("DIT [all]"), 
+  margin = "marginalmeans"
 )
 
+pred_prob2
 
+
+etiquetas_leyenda <- c(
+  "1" = "Specialist",
+  "2" = "Generalist"
+)
 # Gráfico de líneas por nivel de respuesta (Categoría Ordinal)
 p2 <- ggplot(pred_prob2,aes(x = x, y = predicted, color = response.level)) +
   geom_line(linewidth = 1.1) +
@@ -171,26 +184,32 @@ p2 <- ggplot(pred_prob2,aes(x = x, y = predicted, color = response.level)) +
     alpha = 0.15, 
     color = NA
   ) +
-  facet_wrap(~ group) +
+  # facet_wrap(~ group) +
   scale_y_continuous(labels = scales::percent_format(), limits = c(0, 1)) +
-  scale_color_viridis_d(name = "Categoría de generalización trófica", option = "D") +
-  scale_fill_viridis_d(name = "Categoría de generalización trófica", option = "D") +
+  scale_color_viridis_d(name = "Degree of trophic generalization", option = "D", labels=etiquetas_leyenda) +
+  scale_fill_viridis_d(name = "Degree of trophic generalization", option = "D", labels=etiquetas_leyenda) +
   labs(
-    title = "Comportamiento del Modelo Logístico Ordinal",
-    subtitle = "Probabilidad predicha de cada categoría de GGT",
-    x = "DIT (mm)",
-    y = "Probabilidad predicha"
+    # title = "Comportamiento del Modelo Logístico Ordinal",
+    title = "",
+    # subtitle = "Probabilidad predicha de cada categoría de GGT",
+    subtitle = "",
+    x = "Intertegular distance (mm)",
+    y = "Predicted probability"
   ) +
   theme_minimal(base_size = 13) +
   theme(legend.position = "bottom", strip.face = "bold")
 
 p2
-ggsave("../03figuras/AnalisisGradoDIT/OrdinalMixto2.eps",
-       plot = p2,
-       device = cairo_ps,
-       width = 16,
-       height = 12,
-       units = "cm")
+ggsave(
+  "../03figuras/AnalisisGradoDIT/OrdinalMixto2.png",
+  plot = p2,
+  device = ragg::agg_png, # or omit device; dpi = 300 is good for print
+  width = 16,
+  height = 12,
+  units = "cm",
+  dpi = 300
+)
+
 
 
 # Gráfico de líneas por nivel de respuesta (Categoría Ordinal)
@@ -243,7 +262,7 @@ p4 <- ggplot(pred_prob4,aes(x = x, y = predicted, color = response.level)) +
   theme_minimal(base_size = 13) +
   theme(legend.position = "bottom", strip.face = "bold")
 
-
+p4
 ggsave("../03figuras/AnalisisGradoDIT/OrdinalMixto4.eps",
        plot = p4,
        device = cairo_ps,
@@ -259,26 +278,30 @@ p5 <- ggplot(pred_prob5,aes(x = x, y = predicted, color = response.level)) +
     alpha = 0.15, 
     color = NA
   ) +
-  facet_wrap(~ group) +
+  # facet_wrap(~ group) +
   scale_y_continuous(labels = scales::percent_format(), limits = c(0, 1)) +
-  scale_color_viridis_d(name = "Categoría de generalización trófica", option = "D") +
-  scale_fill_viridis_d(name = "Categoría de generalización trófica", option = "D") +
+  scale_color_viridis_d(name = "Degree of trophic generalization", option = "D") +
+  scale_fill_viridis_d(name = "Degree of trophic generalization", option = "D") +
   labs(
-    title = "Comportamiento del Modelo Logístico Ordinal",
-    subtitle = "Probabilidad predicha de cada categoría de GGT",
-    x = "DIT (mm)",
-    y = "Probabilidad predicha"
-  ) +
+    # title = "Comportamiento del Modelo Logístico Ordinal",
+    title = "",
+    # subtitle = "Probabilidad predicha de cada categoría de GGT",
+    subtitle = "",
+    x = "Intertegular distance (mm)",
+    y = "Predicted probability")+
   theme_minimal(base_size = 13) +
   theme(legend.position = "bottom", strip.face = "bold")
 
-
-ggsave("../03figuras/AnalisisGradoDIT/OrdinalMixto5.eps",
-       plot = p5,
-       device = cairo_ps,
-       width = 16,
-       height = 12,
-       units = "cm")
+p5
+ggsave(
+  "../03figuras/AnalisisGradoDIT/OrdinalMixto5.png",
+  plot = p5,
+  device = ragg::agg_png, # or omit device; dpi = 300 is good for print
+  width = 16,
+  height = 12,
+  units = "cm",
+  dpi = 300
+)
 
 # Gráfico de líneas por nivel de respuesta (Categoría Ordinal)
 p6 <- ggplot(pred_prob6,aes(x = x, y = predicted, color = response.level)) +
@@ -316,26 +339,31 @@ p7 <- ggplot(pred_prob7,aes(x = x, y = predicted, color = response.level)) +
     alpha = 0.15, 
     color = NA
   ) +
-  facet_wrap(~ group) +
+  # facet_wrap(~ group) +
   scale_y_continuous(labels = scales::percent_format(), limits = c(0, 1)) +
-  scale_color_viridis_d(name = "Categoría de generalización trófica", option = "D") +
-  scale_fill_viridis_d(name = "Categoría de generalización trófica", option = "D") +
+  scale_color_viridis_d(name = "Degree of trophic generalization", option = "D") +
+  scale_fill_viridis_d(name = "Degree of trophic generalization", option = "D") +
   labs(
-    title = "Comportamiento del Modelo Logístico Ordinal",
-    subtitle = "Probabilidad predicha de cada categoría de GGT",
-    x = "DIT (mm)",
-    y = "Probabilidad predicha"
-  ) +
+    # title = "Comportamiento del Modelo Logístico Ordinal",
+    title = "",
+    # subtitle = "Probabilidad predicha de cada categoría de GGT",
+    subtitle = "",
+    x = "Intertegular distance (mm)",
+    y = "Predicted probability")+
   theme_minimal(base_size = 13) +
   theme(legend.position = "bottom", strip.face = "bold")
 
+p7
+ggsave(
+  "../03figuras/AnalisisGradoDIT/OrdinalMixto7.png",
+  plot = p7,
+  device = ragg::agg_png, # or omit device; dpi = 300 is good for print
+  width = 16,
+  height = 12,
+  units = "cm",
+  dpi = 300
+)
 
-ggsave("../03figuras/AnalisisGradoDIT/OrdinalMixto7.eps",
-       plot = p7,
-       device = cairo_ps,
-       width = 16,
-       height = 12,
-       units = "cm")
 
 # Gráfico de líneas por nivel de respuesta (Categoría Ordinal)
 p8 <- ggplot(pred_prob8,aes(x = x, y = predicted, color = response.level)) +

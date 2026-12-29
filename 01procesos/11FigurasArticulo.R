@@ -1,4 +1,45 @@
-# Estimacion de beta diversidad
+# Figuras para articulo 
+# Leyendas en idioma ingles
+# Fecha 28-12-2026
+
+# Con respecto al N de los  DIT, sucede que revisando los archivos partimos con aprox 922 especies, luego de eliminar duplicados y armonizar los nombres, sólo N=402 tienen DIT. 
+# Pero los gráficos los armamos con un N=385 y ahí, no recuerdo por qué se perdieron esas 17 spp.
+datos <- read.csv("../02salidas/datos.analisis.categorizado.csv")
+head(datos)
+
+table(datos$ID)
+unique(datos$ID)
+
+length(unique(datos$sp.armonizado.x))
+
+unique(datos$ID)
+
+
+# 
+# Con respecto a los gráficos te pido rehacer plis:
+#   el gráfico Sankey. Este lo hicimos con un N=513, con los valores repetidos para DIT. Podrías rehacerlo con un N=385, que son los valores únicos para DIT (que hemos usado hasta ahora)
+# 
+# Texto de los gráficos:
+#   Distribución del DIT (histograma con barras)
+# EJE x = Intertegular distance (mm)
+# (no creo que sea necesario dejarle el título "Intertegular distance distribution", eso ya está en la descripción de la figura)
+# 
+# Distribución de abejas por familia:
+#   Eje x= Intertegular distance (mm)
+# 
+# Distribución del Z-grado:
+#   Eje x= Standardized degree (z-degree)
+# 
+# Sankey: 
+#   Small, Medium, Large.
+# Specialist, Generalist
+# 
+# Para las figuras del CLMM:
+#   No llevan título
+# eje x= Intertegular distance (mm)
+# eje y = Predicted probability 
+# leyenda = Degree trophic generalization 
+
 
 # Cargar librerías necesarias (basado en las dependencias de tu código)
 library(tidyverse)

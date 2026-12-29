@@ -4,27 +4,28 @@ formula: GGT4 ~ DIT + (1 | ID) + (1 | Esp)
 data:    datos_ajuste
 
  link  threshold nobs logLik  AIC     niter     max.grad cond.H 
- logit flexible  657  -874.95 1761.89 358(1094) 2.68e-03 1.4e+02
+ logit flexible  727  -975.94 1963.89 432(1307) 2.40e-04 1.4e+02
 
 Random effects:
  Groups Name        Variance Std.Dev.
- Esp    (Intercept) 0.6954   0.8339  
- ID     (Intercept) 0.5016   0.7083  
-Number of groups:  Esp 417,  ID 79 
+ Esp    (Intercept) 0.6381   0.7988  
+ ID     (Intercept) 0.1707   0.4132  
+Number of groups:  Esp 475,  ID 72 
 
 Coefficients:
-    Estimate Std. Error z value Pr(>|z|)    
-DIT  0.25248    0.07285   3.466 0.000529 ***
+    Estimate Std. Error z value Pr(>|z|)   
+DIT  0.21866    0.06691   3.268  0.00108 **
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 Threshold coefficients:
     Estimate Std. Error z value
-1|2  -0.4844     0.2748  -1.763
-2|3   0.8858     0.2813   3.149
-3|4   2.2449     0.3069   7.314
+1|2  -0.4537     0.2371  -1.914
+2|3   0.8723     0.2408   3.622
+3|4   2.2011     0.2591   8.495
+(9 observations deleted due to missingness)
       Estimate Std. Error   z value     Pr(>|z|)
-1|2 -0.4844342 0.27477744 -1.763006 7.789955e-02
-2|3  0.8858264 0.28127269  3.149351 1.636337e-03
-3|4  2.2449222 0.30693299  7.314047 2.592148e-13
-DIT  0.2524785 0.07284796  3.465828 5.286007e-04
+1|2 -0.4537440 0.23709214 -1.913788 5.564730e-02
+2|3  0.8723287 0.24084230  3.621991 2.923439e-04
+3|4  2.2010552 0.25910245  8.494923 1.980648e-17
+DIT  0.2186556 0.06691244  3.267787 1.083919e-03
